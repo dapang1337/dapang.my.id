@@ -96,6 +96,26 @@ The project produces a static Vite build in the `dist` directory. It can be depl
 
 For GitHub Pages, configure the deployment workflow or static hosting to publish the contents of `dist` after running `npm run build`.
 
+## Docker (VPS)
+
+The `Dockerfile` builds the site with Node and serves `dist` with nginx. Unknown paths return a real `404` status with the custom `404.html` page.
+
+```bash
+docker build -t dapang-portfolio .
+docker run -d --name dapang-portfolio --restart unless-stopped -p 80:80 dapang-portfolio
+```
+
+To update after pushing changes:
+
+```bash
+git pull
+docker build -t dapang-portfolio .
+docker rm -f dapang-portfolio
+docker run -d --name dapang-portfolio --restart unless-stopped -p 80:80 dapang-portfolio
+```
+
+For HTTPS, put a reverse proxy such as Caddy, Traefik, or nginx with Certbot in front of the container and publish the container on another port (for example `-p 8080:80`).
+
 ## License
 
 This project is a personal portfolio. Contact the author before reusing its content, images, or personal information.
